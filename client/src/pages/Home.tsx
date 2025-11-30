@@ -49,6 +49,57 @@ const websiteShowcases = [
   },
 ];
 
+function HeroBackgroundSlideshow() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollPosition, setScrollPosition] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % websiteShowcases.length);
+      setScrollPosition(0);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const scrollInterval = setInterval(() => {
+      setScrollPosition((prev) => {
+        if (prev >= 40) return 0;
+        return prev + 0.3;
+      });
+    }, 50);
+    return () => clearInterval(scrollInterval);
+  }, [activeIndex]);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {websiteShowcases.map((showcase, index) => (
+        <div
+          key={showcase.id}
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            index === activeIndex ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <div 
+            className="w-full h-full transition-transform duration-100 ease-linear"
+            style={{ 
+              transform: index === activeIndex ? `translateY(-${scrollPosition}%)` : 'translateY(0%)'
+            }}
+          >
+            <img
+              src={showcase.image}
+              alt={showcase.name}
+              className="w-full h-auto min-h-full object-cover object-top"
+            />
+          </div>
+        </div>
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/80" />
+    </div>
+  );
+}
+
 function AnimatedBrowserMockup() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrollPosition, setScrollPosition] = useState(0);
@@ -255,11 +306,10 @@ export default function Home() {
   return (
     <Layout>
       <section
-        className="relative min-h-[90vh] flex items-center bg-gradient-to-br from-background via-card to-background overflow-hidden"
+        className="relative min-h-[90vh] flex items-center overflow-hidden"
         data-testid="section-hero"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.08),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,hsl(var(--primary)/0.05),transparent_50%)]" />
+        <HeroBackgroundSlideshow />
 
         <div className="max-w-7xl mx-auto px-6 py-24 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
