@@ -18,304 +18,111 @@ import {
   Users,
   Award,
   Clock,
-  Store,
-  Utensils,
-  Briefcase,
-  Heart,
-  Camera,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
+
+import compassImg from "@assets/screencapture-compass-2025-11-13-19_16_16_1764471274078.png";
+import sothebysImg from "@assets/screencapture-sothebysrealty-eng-2025-11-13-19_30_33_1764471301654.png";
+import jhlImg from "@assets/screencapture-jhlconstructors-2025-11-27-16_29_25_1764471329091.png";
+import meinekeImg from "@assets/screencapture-meineke-2025-11-21-06_32_13_1764471377896.png";
 
 const websiteShowcases = [
   {
     id: 1,
-    type: "E-Commerce",
-    icon: Store,
-    primaryColor: "from-violet-500 to-purple-600",
-    accentColor: "bg-violet-500",
-    layout: "ecommerce",
+    name: "Compass Real Estate",
+    image: compassImg,
   },
   {
     id: 2,
-    type: "Restaurant",
-    icon: Utensils,
-    primaryColor: "from-orange-500 to-red-500",
-    accentColor: "bg-orange-500",
-    layout: "restaurant",
+    name: "Sotheby's Realty",
+    image: sothebysImg,
   },
   {
     id: 3,
-    type: "Business",
-    icon: Briefcase,
-    primaryColor: "from-blue-500 to-cyan-500",
-    accentColor: "bg-blue-500",
-    layout: "business",
+    name: "JHL Constructors",
+    image: jhlImg,
   },
   {
     id: 4,
-    type: "Healthcare",
-    icon: Heart,
-    primaryColor: "from-teal-500 to-emerald-500",
-    accentColor: "bg-teal-500",
-    layout: "healthcare",
-  },
-  {
-    id: 5,
-    type: "Portfolio",
-    icon: Camera,
-    primaryColor: "from-pink-500 to-rose-500",
-    accentColor: "bg-pink-500",
-    layout: "portfolio",
+    name: "Meineke Auto",
+    image: meinekeImg,
   },
 ];
 
-function WebsiteShowcase({ showcase, isActive }: { showcase: typeof websiteShowcases[0]; isActive: boolean }) {
-  const renderLayout = () => {
-    switch (showcase.layout) {
-      case "ecommerce":
-        return (
-          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-            <div className="h-6 bg-violet-600 flex items-center justify-between px-3">
-              <div className="flex items-center gap-2">
-                <Store className="w-3 h-3 text-white" />
-                <span className="text-white text-[10px] font-bold">ShopStyle</span>
-              </div>
-              <div className="flex gap-2">
-                <div className="h-1.5 bg-white/60 rounded w-8" />
-                <div className="h-1.5 bg-white/60 rounded w-8" />
-                <div className="h-4 bg-white rounded-full px-2 flex items-center">
-                  <ShoppingCart className="w-2 h-2 text-violet-600" />
-                </div>
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="h-16 bg-gradient-to-r from-violet-500 to-purple-600 rounded-lg flex items-center justify-center mb-3">
-                <div className="text-center">
-                  <div className="text-white text-xs font-bold">SUMMER SALE</div>
-                  <div className="text-white/90 text-[10px]">Up to 50% Off</div>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {["Dress", "Shoes", "Bags"].map((item, i) => (
-                  <div key={i} className="bg-gray-100 dark:bg-slate-800 rounded-lg p-2">
-                    <div className="h-10 bg-gradient-to-br from-violet-200 to-purple-200 dark:from-violet-900 dark:to-purple-900 rounded mb-1" />
-                    <div className="text-[8px] font-medium text-gray-700 dark:text-gray-300">{item}</div>
-                    <div className="text-[8px] text-violet-600 font-bold">$49.99</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      case "restaurant":
-        return (
-          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-            <div className="h-20 bg-gradient-to-r from-orange-500 to-red-500 relative">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <Utensils className="w-5 h-5 text-white mx-auto mb-1" />
-                  <div className="text-white text-sm font-bold">La Cuisine</div>
-                  <div className="text-white/80 text-[9px]">Fine Dining Experience</div>
-                </div>
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="flex justify-center gap-3 mb-3">
-                {["Menu", "Reservations", "Contact"].map((item, i) => (
-                  <div key={i} className={`text-[8px] ${i === 1 ? 'text-orange-500 font-bold' : 'text-gray-500'}`}>{item}</div>
-                ))}
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {["Steak", "Pasta", "Seafood", "Desserts"].map((item, i) => (
-                  <div key={i} className="bg-gradient-to-br from-orange-100 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-lg p-2 text-center">
-                    <div className="text-[9px] font-medium text-gray-700 dark:text-gray-300">{item}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-2 bg-orange-500 rounded-lg py-1 text-center">
-                <span className="text-white text-[9px] font-medium">Book a Table</span>
-              </div>
-            </div>
-          </div>
-        );
-      case "business":
-        return (
-          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-            <div className="h-5 bg-blue-600 flex items-center justify-between px-3">
-              <div className="flex items-center gap-1">
-                <Briefcase className="w-2.5 h-2.5 text-white" />
-                <span className="text-white text-[9px] font-bold">TechCorp</span>
-              </div>
-              <div className="flex gap-2">
-                {["About", "Services", "Contact"].map((item, i) => (
-                  <div key={i} className="text-white/80 text-[7px]">{item}</div>
-                ))}
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center px-3 mb-3">
-                <div>
-                  <div className="text-white text-[10px] font-bold">Innovate. Transform. Grow.</div>
-                  <div className="text-white/80 text-[8px]">Enterprise Solutions</div>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-2 mb-2">
-                {[
-                  { icon: Zap, label: "Fast" },
-                  { icon: Shield, label: "Secure" },
-                  { icon: Users, label: "Support" }
-                ].map((item, i) => (
-                  <div key={i} className="text-center">
-                    <div className="w-6 h-6 mx-auto bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-1">
-                      <item.icon className="w-3 h-3 text-blue-600" />
-                    </div>
-                    <div className="text-[7px] text-gray-600 dark:text-gray-400">{item.label}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <div className="flex-1 bg-blue-500 rounded py-1 text-center">
-                  <span className="text-white text-[8px]">Get Started</span>
-                </div>
-                <div className="flex-1 border border-blue-500 rounded py-1 text-center">
-                  <span className="text-blue-500 text-[8px]">Learn More</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      case "healthcare":
-        return (
-          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-            <div className="h-6 bg-teal-600 flex items-center justify-between px-3">
-              <div className="flex items-center gap-1">
-                <Heart className="w-3 h-3 text-white" />
-                <span className="text-white text-[9px] font-bold">MediCare+</span>
-              </div>
-              <div className="h-4 bg-white rounded-full px-2 flex items-center">
-                <span className="text-teal-600 text-[7px] font-medium">Book Now</span>
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="h-12 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-lg flex items-center px-3 mb-3">
-                <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-2">
-                  <Heart className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <div className="text-white text-[9px] font-bold">24/7 Healthcare</div>
-                  <div className="text-white/80 text-[7px]">Expert Doctors Available</div>
-                </div>
-              </div>
-              <div className="space-y-2">
-                {["General Checkup", "Specialist Care", "Emergency"].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 bg-teal-50 dark:bg-teal-900/20 rounded-lg p-2">
-                    <div className="w-2 h-2 bg-teal-500 rounded-full" />
-                    <span className="text-[8px] text-gray-700 dark:text-gray-300">{item}</span>
-                    <ArrowRight className="w-2 h-2 text-teal-500 ml-auto" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      case "portfolio":
-        return (
-          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-            <div className="h-5 flex items-center justify-between px-3 border-b border-gray-100 dark:border-slate-800">
-              <div className="flex items-center gap-1">
-                <Camera className="w-2.5 h-2.5 text-pink-500" />
-                <span className="text-[9px] font-bold text-gray-800 dark:text-gray-200">Alex Studio</span>
-              </div>
-              <div className="flex gap-2">
-                {["Work", "About", "Contact"].map((item, i) => (
-                  <div key={i} className="text-gray-500 text-[7px]">{item}</div>
-                ))}
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="grid grid-cols-2 gap-2 mb-2">
-                <div className="h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center">
-                  <Camera className="w-6 h-6 text-white/80" />
-                </div>
-                <div className="space-y-2">
-                  <div className="h-7 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg" />
-                  <div className="h-7 bg-gradient-to-r from-rose-400 to-orange-400 rounded-lg" />
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-1">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className={`h-8 rounded bg-gradient-to-br ${
-                    i % 3 === 0 ? 'from-pink-300 to-rose-400' :
-                    i % 3 === 1 ? 'from-purple-300 to-pink-400' :
-                    'from-rose-300 to-orange-400'
-                  }`} />
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
-
-  return (
-    <div
-      className={`absolute inset-0 transition-all duration-700 ${
-        isActive ? "opacity-100 scale-100" : "opacity-0 scale-95"
-      }`}
-    >
-      {renderLayout()}
-    </div>
-  );
-}
-
 function AnimatedBrowserMockup() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollPosition, setScrollPosition] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % websiteShowcases.length);
-    }, 3000);
+      setScrollPosition(0);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const scrollInterval = setInterval(() => {
+      setScrollPosition((prev) => {
+        if (prev >= 60) return 0;
+        return prev + 0.5;
+      });
+    }, 50);
+    return () => clearInterval(scrollInterval);
+  }, [activeIndex]);
 
   const activeShowcase = websiteShowcases[activeIndex];
 
   return (
     <div className="relative w-full aspect-square max-w-lg mx-auto">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl transform rotate-3 animate-pulse" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl transform rotate-3" />
       <div className="absolute inset-0 bg-card border border-border rounded-3xl shadow-2xl overflow-hidden">
-        <div className="p-4 border-b border-border bg-muted/30">
+        <div className="p-3 border-b border-border bg-muted/30">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-red-400" />
             <div className="w-3 h-3 rounded-full bg-yellow-400" />
             <div className="w-3 h-3 rounded-full bg-green-400" />
-            <div className="flex-1 mx-4">
+            <div className="flex-1 mx-3">
               <div className="h-5 bg-background rounded-full flex items-center px-3">
                 <div className="w-2 h-2 rounded-full bg-muted-foreground/30 mr-2" />
-                <div className="h-2 bg-muted rounded w-32" />
+                <span className="text-[10px] text-muted-foreground truncate">{activeShowcase.name}</span>
               </div>
             </div>
           </div>
         </div>
-        <div className="p-4 relative h-[calc(100%-56px)]">
+        <div className="relative h-[calc(100%-52px)] overflow-hidden">
           {websiteShowcases.map((showcase, index) => (
-            <WebsiteShowcase
+            <div
               key={showcase.id}
-              showcase={showcase}
-              isActive={index === activeIndex}
-            />
+              className={`absolute inset-0 transition-all duration-700 ${
+                index === activeIndex ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <div 
+                className="w-full transition-transform duration-100 ease-linear"
+                style={{ 
+                  transform: index === activeIndex ? `translateY(-${scrollPosition}%)` : 'translateY(0%)'
+                }}
+              >
+                <img
+                  src={showcase.image}
+                  alt={showcase.name}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
           ))}
         </div>
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-background/80 backdrop-blur-sm px-4 py-2 rounded-full border border-border">
-          <activeShowcase.icon className={`w-4 h-4`} style={{ color: activeShowcase.accentColor.replace("bg-", "") === "violet-500" ? "#8b5cf6" : activeShowcase.accentColor.replace("bg-", "") === "orange-500" ? "#f97316" : activeShowcase.accentColor.replace("bg-", "") === "blue-500" ? "#3b82f6" : activeShowcase.accentColor.replace("bg-", "") === "teal-500" ? "#14b8a6" : "#ec4899" }} />
-          <span className="text-xs font-medium">{activeShowcase.type}</span>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full border border-border shadow-lg">
+          <span className="text-xs font-medium">{activeShowcase.name}</span>
           <div className="flex gap-1.5 ml-2">
             {websiteShowcases.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index);
+                  setScrollPosition(0);
+                }}
                 className={`w-1.5 h-1.5 rounded-full transition-all ${
                   index === activeIndex
                     ? "bg-primary w-4"
