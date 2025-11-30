@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,8 +18,264 @@ import {
   Users,
   Award,
   Clock,
+  Store,
+  Utensils,
+  Briefcase,
+  Heart,
+  Camera,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
+
+const websiteShowcases = [
+  {
+    id: 1,
+    type: "E-Commerce",
+    icon: Store,
+    primaryColor: "from-violet-500 to-purple-600",
+    accentColor: "bg-violet-500",
+    layout: "ecommerce",
+  },
+  {
+    id: 2,
+    type: "Restaurant",
+    icon: Utensils,
+    primaryColor: "from-orange-500 to-red-500",
+    accentColor: "bg-orange-500",
+    layout: "restaurant",
+  },
+  {
+    id: 3,
+    type: "Business",
+    icon: Briefcase,
+    primaryColor: "from-blue-500 to-cyan-500",
+    accentColor: "bg-blue-500",
+    layout: "business",
+  },
+  {
+    id: 4,
+    type: "Healthcare",
+    icon: Heart,
+    primaryColor: "from-teal-500 to-emerald-500",
+    accentColor: "bg-teal-500",
+    layout: "healthcare",
+  },
+  {
+    id: 5,
+    type: "Portfolio",
+    icon: Camera,
+    primaryColor: "from-pink-500 to-rose-500",
+    accentColor: "bg-pink-500",
+    layout: "portfolio",
+  },
+];
+
+function WebsiteShowcase({ showcase, isActive }: { showcase: typeof websiteShowcases[0]; isActive: boolean }) {
+  const renderLayout = () => {
+    switch (showcase.layout) {
+      case "ecommerce":
+        return (
+          <div className="space-y-3">
+            <div className={`h-3 rounded-full bg-gradient-to-r ${showcase.primaryColor} w-1/2`} />
+            <div className="flex gap-2 mt-2">
+              <div className="h-2 bg-muted rounded w-12" />
+              <div className="h-2 bg-muted rounded w-16" />
+              <div className="h-2 bg-muted rounded w-14" />
+              <div className={`h-2 ${showcase.accentColor} rounded w-16 ml-auto`} />
+            </div>
+            <div className={`h-20 bg-gradient-to-br ${showcase.primaryColor} rounded-lg mt-4 flex items-center justify-center`}>
+              <span className="text-white/90 text-xs font-medium">Summer Sale 50% Off</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 mt-3">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2">
+                  <div className="h-14 bg-muted rounded-lg animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
+                  <div className="h-2 bg-muted rounded w-3/4" />
+                  <div className={`h-2 ${showcase.accentColor} rounded w-1/2`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "restaurant":
+        return (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className={`h-4 w-4 rounded-full bg-gradient-to-r ${showcase.primaryColor}`} />
+              <div className="flex gap-2">
+                <div className="h-2 bg-muted rounded w-10" />
+                <div className="h-2 bg-muted rounded w-10" />
+                <div className={`h-2 ${showcase.accentColor} rounded w-12`} />
+              </div>
+            </div>
+            <div className={`h-24 bg-gradient-to-br ${showcase.primaryColor} rounded-lg flex items-center px-4`}>
+              <div className="text-white">
+                <div className="text-xs opacity-80">Fine Dining</div>
+                <div className="text-sm font-bold">Book Your Table</div>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="bg-muted rounded-lg h-12 animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
+              ))}
+            </div>
+          </div>
+        );
+      case "business":
+        return (
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <div className={`h-4 w-1 rounded bg-gradient-to-b ${showcase.primaryColor}`} />
+              <div className="h-3 bg-muted rounded w-20" />
+              <div className="flex gap-1 ml-auto">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="h-2 bg-muted rounded w-8" />
+                ))}
+              </div>
+            </div>
+            <div className={`h-20 bg-gradient-to-r ${showcase.primaryColor} rounded-lg flex items-center justify-between px-4`}>
+              <div className="text-white text-xs font-medium">Grow Your Business</div>
+              <div className="bg-white/20 px-2 py-1 rounded text-white text-xs">Learn More</div>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="text-center space-y-1">
+                  <div className={`h-8 w-8 mx-auto rounded-lg ${showcase.accentColor}/20 animate-pulse`} style={{ animationDelay: `${i * 0.2}s` }} />
+                  <div className="h-2 bg-muted rounded w-3/4 mx-auto" />
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "healthcare":
+        return (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Heart className={`w-4 h-4 text-teal-500`} />
+                <div className="h-2 bg-muted rounded w-16" />
+              </div>
+              <div className={`h-6 ${showcase.accentColor} rounded-full px-2 flex items-center`}>
+                <span className="text-white text-xs">Book Now</span>
+              </div>
+            </div>
+            <div className={`h-16 bg-gradient-to-r ${showcase.primaryColor} rounded-lg flex items-center px-4 gap-3`}>
+              <div className="w-10 h-10 bg-white/20 rounded-full animate-pulse" />
+              <div className="text-white">
+                <div className="text-xs font-medium">24/7 Care</div>
+                <div className="text-xs opacity-80">Expert Doctors</div>
+              </div>
+            </div>
+            <div className="space-y-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className={`w-2 h-2 rounded-full ${showcase.accentColor}`} />
+                  <div className="h-2 bg-muted rounded flex-1 animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "portfolio":
+        return (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className={`h-3 w-3 rounded-full bg-gradient-to-r ${showcase.primaryColor}`} />
+              <div className="flex gap-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="h-2 bg-muted rounded w-8" />
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className={`h-24 bg-gradient-to-br ${showcase.primaryColor} rounded-lg col-span-1 animate-pulse`} />
+              <div className="space-y-2">
+                <div className="h-11 bg-muted rounded-lg animate-pulse" style={{ animationDelay: "0.1s" }} />
+                <div className="h-11 bg-muted rounded-lg animate-pulse" style={{ animationDelay: "0.2s" }} />
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-10 bg-muted rounded-lg animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
+              ))}
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div
+      className={`absolute inset-0 transition-all duration-700 ${
+        isActive ? "opacity-100 scale-100" : "opacity-0 scale-95"
+      }`}
+    >
+      {renderLayout()}
+    </div>
+  );
+}
+
+function AnimatedBrowserMockup() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % websiteShowcases.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const activeShowcase = websiteShowcases[activeIndex];
+
+  return (
+    <div className="relative w-full aspect-square max-w-lg mx-auto">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl transform rotate-3 animate-pulse" />
+      <div className="absolute inset-0 bg-card border border-border rounded-3xl shadow-2xl overflow-hidden">
+        <div className="p-4 border-b border-border bg-muted/30">
+          <div className="flex items-center gap-2">
+            <div className="w-3 h-3 rounded-full bg-red-400" />
+            <div className="w-3 h-3 rounded-full bg-yellow-400" />
+            <div className="w-3 h-3 rounded-full bg-green-400" />
+            <div className="flex-1 mx-4">
+              <div className="h-5 bg-background rounded-full flex items-center px-3">
+                <div className="w-2 h-2 rounded-full bg-muted-foreground/30 mr-2" />
+                <div className="h-2 bg-muted rounded w-32" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="p-4 relative h-[calc(100%-56px)]">
+          {websiteShowcases.map((showcase, index) => (
+            <WebsiteShowcase
+              key={showcase.id}
+              showcase={showcase}
+              isActive={index === activeIndex}
+            />
+          ))}
+        </div>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-background/80 backdrop-blur-sm px-4 py-2 rounded-full border border-border">
+          <activeShowcase.icon className={`w-4 h-4`} style={{ color: activeShowcase.accentColor.replace("bg-", "") === "violet-500" ? "#8b5cf6" : activeShowcase.accentColor.replace("bg-", "") === "orange-500" ? "#f97316" : activeShowcase.accentColor.replace("bg-", "") === "blue-500" ? "#3b82f6" : activeShowcase.accentColor.replace("bg-", "") === "teal-500" ? "#14b8a6" : "#ec4899" }} />
+          <span className="text-xs font-medium">{activeShowcase.type}</span>
+          <div className="flex gap-1.5 ml-2">
+            {websiteShowcases.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveIndex(index)}
+                className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  index === activeIndex
+                    ? "bg-primary w-4"
+                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                }`}
+                data-testid={`dot-showcase-${index}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const stats = [
   { value: "150+", label: "Projects Delivered", icon: Award },
@@ -178,29 +435,7 @@ export default function Home() {
             </div>
 
             <div className="hidden lg:block relative animate-fade-in-delay-2">
-              <div className="relative w-full aspect-square max-w-lg mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl transform rotate-3" />
-                <div className="absolute inset-0 bg-card border border-border rounded-3xl shadow-xl">
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-3 h-3 rounded-full bg-destructive" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
-                    </div>
-                    <div className="space-y-4">
-                      <div className="h-8 bg-muted rounded-lg w-3/4" />
-                      <div className="h-4 bg-muted rounded w-full" />
-                      <div className="h-4 bg-muted rounded w-5/6" />
-                      <div className="h-32 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl mt-6" />
-                      <div className="grid grid-cols-3 gap-4 mt-6">
-                        <div className="h-20 bg-muted rounded-lg" />
-                        <div className="h-20 bg-muted rounded-lg" />
-                        <div className="h-20 bg-muted rounded-lg" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <AnimatedBrowserMockup />
             </div>
           </div>
         </div>
