@@ -94,8 +94,8 @@ function HeroBackgroundSlideshow() {
           </div>
         </div>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/80" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/60 to-background/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/40" />
     </div>
   );
 }
