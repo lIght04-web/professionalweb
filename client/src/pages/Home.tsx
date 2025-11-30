@@ -74,129 +74,183 @@ function WebsiteShowcase({ showcase, isActive }: { showcase: typeof websiteShowc
     switch (showcase.layout) {
       case "ecommerce":
         return (
-          <div className="space-y-3">
-            <div className={`h-3 rounded-full bg-gradient-to-r ${showcase.primaryColor} w-1/2`} />
-            <div className="flex gap-2 mt-2">
-              <div className="h-2 bg-muted rounded w-12" />
-              <div className="h-2 bg-muted rounded w-16" />
-              <div className="h-2 bg-muted rounded w-14" />
-              <div className={`h-2 ${showcase.accentColor} rounded w-16 ml-auto`} />
-            </div>
-            <div className={`h-20 bg-gradient-to-br ${showcase.primaryColor} rounded-lg mt-4 flex items-center justify-center`}>
-              <span className="text-white/90 text-xs font-medium">Summer Sale 50% Off</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 mt-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="space-y-2">
-                  <div className="h-14 bg-muted rounded-lg animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
-                  <div className="h-2 bg-muted rounded w-3/4" />
-                  <div className={`h-2 ${showcase.accentColor} rounded w-1/2`} />
+          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+            <div className="h-6 bg-violet-600 flex items-center justify-between px-3">
+              <div className="flex items-center gap-2">
+                <Store className="w-3 h-3 text-white" />
+                <span className="text-white text-[10px] font-bold">ShopStyle</span>
+              </div>
+              <div className="flex gap-2">
+                <div className="h-1.5 bg-white/60 rounded w-8" />
+                <div className="h-1.5 bg-white/60 rounded w-8" />
+                <div className="h-4 bg-white rounded-full px-2 flex items-center">
+                  <ShoppingCart className="w-2 h-2 text-violet-600" />
                 </div>
-              ))}
+              </div>
+            </div>
+            <div className="p-3">
+              <div className="h-16 bg-gradient-to-r from-violet-500 to-purple-600 rounded-lg flex items-center justify-center mb-3">
+                <div className="text-center">
+                  <div className="text-white text-xs font-bold">SUMMER SALE</div>
+                  <div className="text-white/90 text-[10px]">Up to 50% Off</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {["Dress", "Shoes", "Bags"].map((item, i) => (
+                  <div key={i} className="bg-gray-100 dark:bg-slate-800 rounded-lg p-2">
+                    <div className="h-10 bg-gradient-to-br from-violet-200 to-purple-200 dark:from-violet-900 dark:to-purple-900 rounded mb-1" />
+                    <div className="text-[8px] font-medium text-gray-700 dark:text-gray-300">{item}</div>
+                    <div className="text-[8px] text-violet-600 font-bold">$49.99</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         );
       case "restaurant":
         return (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className={`h-4 w-4 rounded-full bg-gradient-to-r ${showcase.primaryColor}`} />
-              <div className="flex gap-2">
-                <div className="h-2 bg-muted rounded w-10" />
-                <div className="h-2 bg-muted rounded w-10" />
-                <div className={`h-2 ${showcase.accentColor} rounded w-12`} />
+          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+            <div className="h-20 bg-gradient-to-r from-orange-500 to-red-500 relative">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <Utensils className="w-5 h-5 text-white mx-auto mb-1" />
+                  <div className="text-white text-sm font-bold">La Cuisine</div>
+                  <div className="text-white/80 text-[9px]">Fine Dining Experience</div>
+                </div>
               </div>
             </div>
-            <div className={`h-24 bg-gradient-to-br ${showcase.primaryColor} rounded-lg flex items-center px-4`}>
-              <div className="text-white">
-                <div className="text-xs opacity-80">Fine Dining</div>
-                <div className="text-sm font-bold">Book Your Table</div>
+            <div className="p-3">
+              <div className="flex justify-center gap-3 mb-3">
+                {["Menu", "Reservations", "Contact"].map((item, i) => (
+                  <div key={i} className={`text-[8px] ${i === 1 ? 'text-orange-500 font-bold' : 'text-gray-500'}`}>{item}</div>
+                ))}
               </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="bg-muted rounded-lg h-12 animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
-              ))}
+              <div className="grid grid-cols-2 gap-2">
+                {["Steak", "Pasta", "Seafood", "Desserts"].map((item, i) => (
+                  <div key={i} className="bg-gradient-to-br from-orange-100 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-lg p-2 text-center">
+                    <div className="text-[9px] font-medium text-gray-700 dark:text-gray-300">{item}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2 bg-orange-500 rounded-lg py-1 text-center">
+                <span className="text-white text-[9px] font-medium">Book a Table</span>
+              </div>
             </div>
           </div>
         );
       case "business":
         return (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className={`h-4 w-1 rounded bg-gradient-to-b ${showcase.primaryColor}`} />
-              <div className="h-3 bg-muted rounded w-20" />
-              <div className="flex gap-1 ml-auto">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-2 bg-muted rounded w-8" />
+          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+            <div className="h-5 bg-blue-600 flex items-center justify-between px-3">
+              <div className="flex items-center gap-1">
+                <Briefcase className="w-2.5 h-2.5 text-white" />
+                <span className="text-white text-[9px] font-bold">TechCorp</span>
+              </div>
+              <div className="flex gap-2">
+                {["About", "Services", "Contact"].map((item, i) => (
+                  <div key={i} className="text-white/80 text-[7px]">{item}</div>
                 ))}
               </div>
             </div>
-            <div className={`h-20 bg-gradient-to-r ${showcase.primaryColor} rounded-lg flex items-center justify-between px-4`}>
-              <div className="text-white text-xs font-medium">Grow Your Business</div>
-              <div className="bg-white/20 px-2 py-1 rounded text-white text-xs">Learn More</div>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="text-center space-y-1">
-                  <div className={`h-8 w-8 mx-auto rounded-lg ${showcase.accentColor}/20 animate-pulse`} style={{ animationDelay: `${i * 0.2}s` }} />
-                  <div className="h-2 bg-muted rounded w-3/4 mx-auto" />
+            <div className="p-3">
+              <div className="h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center px-3 mb-3">
+                <div>
+                  <div className="text-white text-[10px] font-bold">Innovate. Transform. Grow.</div>
+                  <div className="text-white/80 text-[8px]">Enterprise Solutions</div>
                 </div>
-              ))}
+              </div>
+              <div className="grid grid-cols-3 gap-2 mb-2">
+                {[
+                  { icon: Zap, label: "Fast" },
+                  { icon: Shield, label: "Secure" },
+                  { icon: Users, label: "Support" }
+                ].map((item, i) => (
+                  <div key={i} className="text-center">
+                    <div className="w-6 h-6 mx-auto bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-1">
+                      <item.icon className="w-3 h-3 text-blue-600" />
+                    </div>
+                    <div className="text-[7px] text-gray-600 dark:text-gray-400">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <div className="flex-1 bg-blue-500 rounded py-1 text-center">
+                  <span className="text-white text-[8px]">Get Started</span>
+                </div>
+                <div className="flex-1 border border-blue-500 rounded py-1 text-center">
+                  <span className="text-blue-500 text-[8px]">Learn More</span>
+                </div>
+              </div>
             </div>
           </div>
         );
       case "healthcare":
         return (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Heart className={`w-4 h-4 text-teal-500`} />
-                <div className="h-2 bg-muted rounded w-16" />
+          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+            <div className="h-6 bg-teal-600 flex items-center justify-between px-3">
+              <div className="flex items-center gap-1">
+                <Heart className="w-3 h-3 text-white" />
+                <span className="text-white text-[9px] font-bold">MediCare+</span>
               </div>
-              <div className={`h-6 ${showcase.accentColor} rounded-full px-2 flex items-center`}>
-                <span className="text-white text-xs">Book Now</span>
-              </div>
-            </div>
-            <div className={`h-16 bg-gradient-to-r ${showcase.primaryColor} rounded-lg flex items-center px-4 gap-3`}>
-              <div className="w-10 h-10 bg-white/20 rounded-full animate-pulse" />
-              <div className="text-white">
-                <div className="text-xs font-medium">24/7 Care</div>
-                <div className="text-xs opacity-80">Expert Doctors</div>
+              <div className="h-4 bg-white rounded-full px-2 flex items-center">
+                <span className="text-teal-600 text-[7px] font-medium">Book Now</span>
               </div>
             </div>
-            <div className="space-y-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full ${showcase.accentColor}`} />
-                  <div className="h-2 bg-muted rounded flex-1 animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
+            <div className="p-3">
+              <div className="h-12 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-lg flex items-center px-3 mb-3">
+                <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-2">
+                  <Heart className="w-4 h-4 text-white" />
                 </div>
-              ))}
+                <div>
+                  <div className="text-white text-[9px] font-bold">24/7 Healthcare</div>
+                  <div className="text-white/80 text-[7px]">Expert Doctors Available</div>
+                </div>
+              </div>
+              <div className="space-y-2">
+                {["General Checkup", "Specialist Care", "Emergency"].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 bg-teal-50 dark:bg-teal-900/20 rounded-lg p-2">
+                    <div className="w-2 h-2 bg-teal-500 rounded-full" />
+                    <span className="text-[8px] text-gray-700 dark:text-gray-300">{item}</span>
+                    <ArrowRight className="w-2 h-2 text-teal-500 ml-auto" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         );
       case "portfolio":
         return (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className={`h-3 w-3 rounded-full bg-gradient-to-r ${showcase.primaryColor}`} />
+          <div className="h-full bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+            <div className="h-5 flex items-center justify-between px-3 border-b border-gray-100 dark:border-slate-800">
+              <div className="flex items-center gap-1">
+                <Camera className="w-2.5 h-2.5 text-pink-500" />
+                <span className="text-[9px] font-bold text-gray-800 dark:text-gray-200">Alex Studio</span>
+              </div>
               <div className="flex gap-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-2 bg-muted rounded w-8" />
+                {["Work", "About", "Contact"].map((item, i) => (
+                  <div key={i} className="text-gray-500 text-[7px]">{item}</div>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className={`h-24 bg-gradient-to-br ${showcase.primaryColor} rounded-lg col-span-1 animate-pulse`} />
-              <div className="space-y-2">
-                <div className="h-11 bg-muted rounded-lg animate-pulse" style={{ animationDelay: "0.1s" }} />
-                <div className="h-11 bg-muted rounded-lg animate-pulse" style={{ animationDelay: "0.2s" }} />
+            <div className="p-3">
+              <div className="grid grid-cols-2 gap-2 mb-2">
+                <div className="h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center">
+                  <Camera className="w-6 h-6 text-white/80" />
+                </div>
+                <div className="space-y-2">
+                  <div className="h-7 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg" />
+                  <div className="h-7 bg-gradient-to-r from-rose-400 to-orange-400 rounded-lg" />
+                </div>
               </div>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="h-10 bg-muted rounded-lg animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
-              ))}
+              <div className="grid grid-cols-3 gap-1">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className={`h-8 rounded bg-gradient-to-br ${
+                    i % 3 === 0 ? 'from-pink-300 to-rose-400' :
+                    i % 3 === 1 ? 'from-purple-300 to-pink-400' :
+                    'from-rose-300 to-orange-400'
+                  }`} />
+                ))}
+              </div>
             </div>
           </div>
         );
