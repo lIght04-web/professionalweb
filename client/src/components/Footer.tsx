@@ -11,13 +11,14 @@ const footerLinks = {
   ],
   company: [
     { label: "About Us", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ],
-  legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
+  resources: [
+    { label: "Pricing", href: "/pricing" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Download Brochure", href: "/brochure" },
   ],
 };
 
@@ -140,8 +141,8 @@ export function Footer() {
           <p className="text-muted-foreground text-sm">
             {currentYear} LightWeb Smart. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            {footerLinks.legal.map((link) => (
+          <div className="flex flex-wrap items-center gap-6">
+            {footerLinks.resources.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}

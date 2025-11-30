@@ -4,7 +4,7 @@
 A modern, conversion-focused website for LightWeb Smart, a professional website design and development service targeting small and medium businesses. The website features a brown monochrome color scheme with high-contrast CTAs, smooth animations, and professional typography.
 
 ## Current State
-- **Status**: Complete MVP
+- **Status**: Complete with Phase 2 features
 - **Framework**: React + TypeScript + Vite + Express
 - **Styling**: Tailwind CSS with custom brown monochrome color scheme
 - **Routing**: Wouter for client-side routing
@@ -17,7 +17,9 @@ client/
 │   │   ├── Layout.tsx       # Main layout wrapper
 │   │   ├── Navigation.tsx   # Sticky header with mobile menu
 │   │   ├── Footer.tsx       # Site footer with links
-│   │   └── WhatsAppButton.tsx # Floating WhatsApp button
+│   │   ├── WhatsAppButton.tsx # Floating WhatsApp button
+│   │   ├── ChatWidget.tsx   # Live chat/contact widget
+│   │   └── LiveChat.tsx     # Tawk.to integration (optional)
 │   ├── pages/               # Page components
 │   │   ├── Home.tsx         # Homepage with all sections
 │   │   ├── About.tsx        # About page
@@ -25,6 +27,10 @@ client/
 │   │   ├── Pricing.tsx      # Pricing plans
 │   │   ├── FAQ.tsx          # FAQ with accordion
 │   │   ├── Contact.tsx      # Contact form
+│   │   ├── Blog.tsx         # Blog listing page
+│   │   ├── BlogPost.tsx     # Individual blog post
+│   │   ├── Portfolio.tsx    # Case studies/portfolio gallery
+│   │   ├── Brochure.tsx     # Downloadable service brochure
 │   │   └── not-found.tsx    # 404 page
 │   └── App.tsx              # Main app with routing
 server/
@@ -42,6 +48,10 @@ shared/
 4. **Pricing Page**: 3-tier pricing (Starter $499, Business $999, Premium $1,999)
 5. **FAQ Page**: Categorized questions with accordion UI
 6. **Contact Page**: Form with validation, WhatsApp integration, business hours
+7. **Blog Section**: SEO-optimized articles with categories and related posts
+8. **Portfolio/Case Studies**: Project showcases with results and testimonials
+9. **Chat Widget**: Quick contact options (WhatsApp, phone, email)
+10. **Downloadable Brochure**: Print-ready service overview PDF
 
 ## API Endpoints
 - `POST /api/contact` - Submit contact form (validates with Zod)
@@ -69,3 +79,11 @@ The app runs with `npm run dev` which starts both the Express backend and Vite f
 - Contact form with backend validation
 - Mobile-responsive navigation
 - WhatsApp integration button
+- Added Blog section with 6 SEO articles (November 2025)
+- Added Portfolio/Case Studies page with 6 projects (November 2025)
+- Added Chat Widget for quick contact (November 2025)
+- Added Downloadable Brochure page (November 2025)
+
+## Notes
+- Email integration (Resend) available for future setup - user dismissed initial setup
+- Live chat (Tawk.to) component ready for integration when API keys are provided
