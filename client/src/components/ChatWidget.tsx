@@ -42,7 +42,7 @@ export function ChatWidget() {
             </div>
             <div className="space-y-2">
               <a
-                href="https://wa.me/1234567890?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20development%20services."
+                href="https://wa.me/2348140959191?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20development%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"
@@ -61,7 +61,7 @@ export function ChatWidget() {
                   </div>
                 </Button>
               </a>
-              <a href="tel:+1234567890" className="block">
+              <a href="tel:+2348140959191" className="block">
                 <Button 
                   variant="outline" 
                   className="w-full justify-start gap-3 h-auto py-3"
@@ -72,7 +72,7 @@ export function ChatWidget() {
                   </div>
                   <div className="text-left">
                     <p className="font-medium text-sm">Call Us</p>
-                    <p className="text-xs text-muted-foreground">+1 (234) 567-890</p>
+                    <p className="text-xs text-muted-foreground">+234 814 095 9191</p>
                   </div>
                 </Button>
               </a>
