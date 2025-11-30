@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Zap, Mail, Phone, MapPin } from "lucide-react";
-import { SiWhatsapp, SiLinkedin, SiInstagram, SiFacebook } from "react-icons/si";
+import { SiWhatsapp, SiFacebook } from "react-icons/si";
 
 const footerLinks = {
   services: [
@@ -44,7 +44,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://wa.me/1234567890"
+                href="https://wa.me/2348140959191"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover-elevate"
@@ -54,23 +54,9 @@ export function Footer() {
                 <SiWhatsapp className="w-4 h-4" />
               </a>
               <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover-elevate"
-                aria-label="LinkedIn"
-                data-testid="link-social-linkedin"
-              >
-                <SiLinkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover-elevate"
-                aria-label="Instagram"
-                data-testid="link-social-instagram"
-              >
-                <SiInstagram className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
+                href="https://web.facebook.com/profile.php?id=61584295708357"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover-elevate"
                 aria-label="Facebook"
                 data-testid="link-social-facebook"

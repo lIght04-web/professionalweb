@@ -321,7 +321,7 @@ export default function Home() {
                 Build Your Dream Website{" "}
                 <span className="text-primary">Today</span>
               </h1>
-              <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed">
+              <p className="text-lg mb-8 max-w-xl leading-relaxed bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg border border-border/50">
                 We create professional, responsive, and fast-loading websites
                 that help small and medium businesses thrive online. Get a
                 website that converts visitors into customers.
