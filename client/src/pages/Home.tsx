@@ -18,6 +18,8 @@ import {
   Users,
   Award,
   Clock,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 
@@ -25,6 +27,15 @@ import compassImg from "@assets/screencapture-compass-2025-11-13-19_16_16_176447
 import sothebysImg from "@assets/screencapture-sothebysrealty-eng-2025-11-13-19_30_33_1764471301654.png";
 import jhlImg from "@assets/screencapture-jhlconstructors-2025-11-27-16_29_25_1764471329091.png";
 import meinekeImg from "@assets/screencapture-meineke-2025-11-21-06_32_13_1764471377896.png";
+
+import gymImg from "@assets/stock_images/modern_gym_fitness_c_6b8e7ed4.jpg";
+import realEstateImg from "@assets/stock_images/luxury_modern_real_e_3ffc69ec.jpg";
+import saasImg from "@assets/stock_images/modern_saas_software_cc56569c.jpg";
+import mechanicImg from "@assets/stock_images/auto_mechanic_worksh_ee7a74b4.jpg";
+import plumbingImg from "@assets/stock_images/professional_plumber_ffe2b8d9.jpg";
+import restaurantImg from "@assets/stock_images/elegant_restaurant_i_944c3389.jpg";
+import fashionImg from "@assets/stock_images/fashion_clothing_sto_ef0eee3b.jpg";
+import healthcareImg from "@assets/stock_images/modern_medical_healt_ef063768.jpg";
 
 const websiteShowcases = [
   {
@@ -47,6 +58,17 @@ const websiteShowcases = [
     name: "Meineke Auto",
     image: meinekeImg,
   },
+];
+
+const industryShowcase = [
+  { id: 1, name: "Gym & Fitness", image: gymImg },
+  { id: 2, name: "Real Estate", image: realEstateImg },
+  { id: 3, name: "SaaS & Technology", image: saasImg },
+  { id: 4, name: "Auto & Mechanical", image: mechanicImg },
+  { id: 5, name: "Plumbing Services", image: plumbingImg },
+  { id: 6, name: "Restaurant & Dining", image: restaurantImg },
+  { id: 7, name: "Fashion & Apparel", image: fashionImg },
+  { id: 8, name: "Healthcare & Medical", image: healthcareImg },
 ];
 
 function HeroBackgroundSlideshow() {
@@ -184,6 +206,80 @@ function AnimatedBrowserMockup() {
             ))}
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function IndustryShowcaseSlideshow() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % industryShowcase.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToPrevious = () => {
+    setActiveIndex((prev) => (prev - 1 + industryShowcase.length) % industryShowcase.length);
+  };
+
+  const goToNext = () => {
+    setActiveIndex((prev) => (prev + 1) % industryShowcase.length);
+  };
+
+  return (
+    <div className="relative w-full overflow-hidden rounded-xl">
+      <div className="relative aspect-[16/9] w-full">
+        {industryShowcase.map((item, index) => (
+          <div
+            key={item.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              index === activeIndex ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <img
+              src={item.image}
+              alt={item.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+      
+      <button
+        onClick={goToPrevious}
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover-elevate transition-all"
+        aria-label="Previous slide"
+        data-testid="button-slideshow-prev"
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+      
+      <button
+        onClick={goToNext}
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover-elevate transition-all"
+        aria-label="Next slide"
+        data-testid="button-slideshow-next"
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
+      
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        {industryShowcase.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setActiveIndex(index)}
+            className={`w-2 h-2 rounded-full transition-all ${
+              index === activeIndex
+                ? "bg-white w-6"
+                : "bg-white/50 hover:bg-white/80"
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+            data-testid={`dot-industry-${index}`}
+          />
+        ))}
       </div>
     </div>
   );
@@ -368,6 +464,37 @@ export default function Home() {
                 </div>
                 <div className="text-sm text-muted-foreground">{stat.label}</div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24" data-testid="section-industry-showcase">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <Badge variant="secondary" className="mb-4">
+              Multi-Industry Expertise
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              We Create Professional Websites for All Niches
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              From fitness centers to restaurants, real estate to healthcare - we design stunning, 
+              conversion-focused websites for every industry.
+            </p>
+          </div>
+          
+          <IndustryShowcaseSlideshow />
+          
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {industryShowcase.map((item) => (
+              <Badge 
+                key={item.id} 
+                variant="outline" 
+                className="text-sm py-1.5 px-4"
+              >
+                {item.name}
+              </Badge>
             ))}
           </div>
         </div>
