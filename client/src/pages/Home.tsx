@@ -378,7 +378,7 @@ export default function Home() {
                 Professional Web Development
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]">
-                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-md">Build Your Dream Website</span>{" "}
+                <span className="bg-primary/60 text-primary-foreground px-3 py-1 rounded-md">Build Your Dream Website</span>{" "}
                 <span className="text-primary">Today</span>
               </h1>
               <p className="text-lg mb-8 max-w-xl leading-relaxed bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg border border-border/50">
