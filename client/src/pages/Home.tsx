@@ -72,52 +72,17 @@ const industryShowcase = [
 ];
 
 function HeroBackgroundSlideshow() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollPosition, setScrollPosition] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % websiteShowcases.length);
-      setScrollPosition(0);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const scrollInterval = setInterval(() => {
-      setScrollPosition((prev) => {
-        if (prev >= 40) return 0;
-        return prev + 0.3;
-      });
-    }, 50);
-    return () => clearInterval(scrollInterval);
-  }, [activeIndex]);
+  const showcase = websiteShowcases[0];
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {websiteShowcases.map((showcase, index) => (
-        <div
-          key={showcase.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
-            index === activeIndex ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <div 
-            className="w-full h-full transition-transform duration-100 ease-linear"
-            style={{ 
-              transform: index === activeIndex ? `translateY(-${scrollPosition}%)` : 'translateY(0%)'
-            }}
-          >
-            <img
-              src={showcase.image}
-              alt={showcase.name}
-              className="w-full h-auto min-h-full object-cover object-top"
-            />
-          </div>
-        </div>
-      ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/60 to-background/20" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/40" />
+      <div className="absolute inset-0">
+        <img
+          src={showcase.image}
+          alt={showcase.name}
+          className="w-full h-full object-cover object-top"
+        />
+      </div>
     </div>
   );
 }
