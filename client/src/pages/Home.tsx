@@ -396,7 +396,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="text-base"
+                    className="text-base bg-background/90 backdrop-blur-sm"
                     data-testid="button-hero-pricing"
                   >
                     View Pricing
