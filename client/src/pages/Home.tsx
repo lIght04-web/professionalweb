@@ -29,14 +29,14 @@ import jhlImg from "@assets/screencapture-jhlconstructors-2025-11-27-16_29_25_17
 import meinekeImg from "@assets/screencapture-meineke-2025-11-21-06_32_13_1764471377896.png";
 import heroBackgroundImg from "@assets/stock_images/professional_web_dev_82f987e0.jpg";
 
-import gymImg from "@assets/stock_images/modern_gym_fitness_c_6b8e7ed4.jpg";
-import realEstateImg from "@assets/stock_images/luxury_modern_real_e_3ffc69ec.jpg";
-import saasImg from "@assets/stock_images/modern_saas_software_cc56569c.jpg";
-import mechanicImg from "@assets/stock_images/auto_mechanic_worksh_ee7a74b4.jpg";
-import plumbingImg from "@assets/stock_images/professional_plumber_ffe2b8d9.jpg";
-import restaurantImg from "@assets/stock_images/elegant_restaurant_i_944c3389.jpg";
-import fashionImg from "@assets/stock_images/fashion_clothing_sto_ef0eee3b.jpg";
-import healthcareImg from "@assets/stock_images/modern_medical_healt_ef063768.jpg";
+import mockup1Img from "@assets/stock_images/modern_website_desig_2814a105.jpg";
+import mockup2Img from "@assets/stock_images/modern_website_desig_d4b49494.jpg";
+import mockup3Img from "@assets/stock_images/modern_website_desig_d1b023c7.jpg";
+import mockup4Img from "@assets/stock_images/modern_website_desig_b58c3b5d.jpg";
+import mockup5Img from "@assets/stock_images/modern_website_desig_71e2b2c2.jpg";
+import mockup6Img from "@assets/stock_images/modern_website_desig_47ad5dd6.jpg";
+import mockup7Img from "@assets/stock_images/modern_website_desig_ce3ee618.jpg";
+import mockup8Img from "@assets/stock_images/modern_website_desig_2332aea6.jpg";
 
 const websiteShowcases = [
   {
@@ -62,14 +62,14 @@ const websiteShowcases = [
 ];
 
 const industryShowcase = [
-  { id: 1, name: "Gym & Fitness", image: gymImg },
-  { id: 2, name: "Real Estate", image: realEstateImg },
-  { id: 3, name: "SaaS & Technology", image: saasImg },
-  { id: 4, name: "Auto & Mechanical", image: mechanicImg },
-  { id: 5, name: "Plumbing Services", image: plumbingImg },
-  { id: 6, name: "Restaurant & Dining", image: restaurantImg },
-  { id: 7, name: "Fashion & Apparel", image: fashionImg },
-  { id: 8, name: "Healthcare & Medical", image: healthcareImg },
+  { id: 1, name: "Gym & Fitness Website", image: mockup1Img },
+  { id: 2, name: "Real Estate Website", image: mockup2Img },
+  { id: 3, name: "SaaS & Technology Website", image: mockup3Img },
+  { id: 4, name: "Auto & Mechanical Website", image: mockup4Img },
+  { id: 5, name: "Plumbing Services Website", image: mockup5Img },
+  { id: 6, name: "Restaurant & Dining Website", image: mockup6Img },
+  { id: 7, name: "Fashion & Apparel Website", image: mockup7Img },
+  { id: 8, name: "Healthcare & Medical Website", image: mockup8Img },
 ];
 
 function HeroBackgroundSlideshow() {
