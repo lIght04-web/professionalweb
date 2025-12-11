@@ -405,7 +405,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hidden lg:block relative animate-fade-in-delay-2">
+            <div className="relative animate-fade-in-delay-2 mt-8 lg:mt-0">
               <AnimatedBrowserMockup />
             </div>
           </div>
