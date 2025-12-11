@@ -27,6 +27,7 @@ import compassImg from "@assets/screencapture-compass-2025-11-13-19_16_16_176447
 import sothebysImg from "@assets/screencapture-sothebysrealty-eng-2025-11-13-19_30_33_1764471301654.png";
 import jhlImg from "@assets/screencapture-jhlconstructors-2025-11-27-16_29_25_1764471329091.png";
 import meinekeImg from "@assets/screencapture-meineke-2025-11-21-06_32_13_1764471377896.png";
+import heroBackgroundImg from "@assets/stock_images/professional_web_dev_82f987e0.jpg";
 
 import gymImg from "@assets/stock_images/modern_gym_fitness_c_6b8e7ed4.jpg";
 import realEstateImg from "@assets/stock_images/luxury_modern_real_e_3ffc69ec.jpg";
@@ -72,16 +73,15 @@ const industryShowcase = [
 ];
 
 function HeroBackgroundSlideshow() {
-  const showcase = websiteShowcases[0];
-
   return (
     <div className="absolute inset-0 overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={showcase.image}
-          alt={showcase.name}
-          className="w-full h-full object-cover object-top"
+          src={heroBackgroundImg}
+          alt="Professional Web Development"
+          className="w-full h-full object-cover object-center"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/40" />
       </div>
     </div>
   );
