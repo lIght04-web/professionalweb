@@ -73,13 +73,29 @@ const industryShowcase = [
 ];
 
 function HeroBackgroundSlideshow() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0">
+      <div 
+        className="absolute inset-0"
+        style={{
+          transform: `translateY(${scrollY * 0.5}px)`,
+          willChange: "transform",
+        }}
+      >
         <img
           src={heroBackgroundImg}
           alt="Professional Web Development"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center scale-110"
         />
       </div>
     </div>
