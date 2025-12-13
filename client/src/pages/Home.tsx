@@ -230,7 +230,7 @@ function IndustryShowcaseSlideshow() {
       
       <button
         onClick={goToPrevious}
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover-elevate transition-all"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover:bg-background transition-all z-10"
         aria-label="Previous slide"
         data-testid="button-slideshow-prev"
       >
@@ -239,7 +239,7 @@ function IndustryShowcaseSlideshow() {
       
       <button
         onClick={goToNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover-elevate transition-all"
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-border shadow-lg hover:bg-background transition-all z-10"
         aria-label="Next slide"
         data-testid="button-slideshow-next"
       >
