@@ -406,11 +406,16 @@ export default function Portfolio() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {videoShowcases.map((showcase, index) => (
-              <Card key={showcase.id} className="overflow-visible hover-elevate" data-testid={`card-video-showcase-${index}`}>
+              <Card 
+                key={showcase.id} 
+                className="overflow-visible hover-elevate cursor-pointer" 
+                data-testid={`card-video-showcase-${index}`}
+                onClick={() => window.open(showcase.video, '_blank')}
+              >
                 <div className="aspect-video overflow-hidden rounded-t-md bg-muted">
                   <video
                     src={showcase.video}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover pointer-events-none"
                     muted
                     loop
                     playsInline
