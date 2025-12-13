@@ -3,7 +3,7 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ExternalLink, TrendingUp, Users, Clock, Star, CheckCircle, Play } from "lucide-react";
+import { ArrowRight, ExternalLink, TrendingUp, Users, Clock, Star, CheckCircle } from "lucide-react";
 
 import seoAnalyticsImage from "@assets/GaRL6X7WMAAlF37website2_1765667094990.jpg";
 import seoAgencyImage from "@assets/G7GjU3gbgAAa6jtwebsite_1765667094991.jpg";
@@ -407,38 +407,16 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {videoShowcases.map((showcase, index) => (
               <Card key={showcase.id} className="overflow-visible hover-elevate" data-testid={`card-video-showcase-${index}`}>
-                <div className="aspect-[9/16] overflow-hidden rounded-t-md relative group bg-muted">
+                <div className="aspect-[9/16] overflow-hidden rounded-t-md bg-muted">
                   <video
                     src={showcase.video}
                     className="w-full h-full object-cover"
                     muted
                     loop
                     playsInline
-                    preload="metadata"
-                    onMouseEnter={(e) => {
-                      const video = e.currentTarget;
-                      video.play().catch(() => {});
-                    }}
-                    onMouseLeave={(e) => {
-                      const video = e.currentTarget;
-                      video.pause();
-                      video.currentTime = 0;
-                    }}
-                    onTouchStart={(e) => {
-                      const video = e.currentTarget;
-                      video.play().catch(() => {});
-                    }}
-                    onTouchEnd={(e) => {
-                      const video = e.currentTarget;
-                      video.pause();
-                      video.currentTime = 0;
-                    }}
+                    autoPlay
+                    preload="auto"
                   />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity pointer-events-none">
-                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                      <Play className="w-5 h-5 text-white ml-0.5" />
-                    </div>
-                  </div>
                 </div>
                 <CardContent className="p-4">
                   <Badge variant="outline" className="mb-2 text-xs">{showcase.category}</Badge>
