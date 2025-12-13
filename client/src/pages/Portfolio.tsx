@@ -404,10 +404,10 @@ export default function Portfolio() {
               attention to detail and commitment to creating stunning digital experiences.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {videoShowcases.map((showcase, index) => (
               <Card key={showcase.id} className="overflow-visible hover-elevate" data-testid={`card-video-showcase-${index}`}>
-                <div className="aspect-[9/16] overflow-hidden rounded-t-md bg-muted">
+                <div className="aspect-video overflow-hidden rounded-t-md bg-muted">
                   <video
                     src={showcase.video}
                     className="w-full h-full object-cover"
