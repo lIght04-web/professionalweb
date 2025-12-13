@@ -3,9 +3,109 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ExternalLink, TrendingUp, Users, Clock, Star, CheckCircle } from "lucide-react";
+import { ArrowRight, ExternalLink, TrendingUp, Users, Clock, Star, CheckCircle, Play } from "lucide-react";
+
+import seoAnalyticsImage from "@assets/GaRL6X7WMAAlF37website2_1765667094990.jpg";
+import seoAgencyImage from "@assets/G7GjU3gbgAAa6jtwebsite_1765667094991.jpg";
+
+import videoShowcase1 from "@assets/ssstwitter.com_1765665489155_1765667119194.mp4";
+import videoShowcase2 from "@assets/ssstwitter.com_1765665771942_1765667119193.mp4";
+import videoShowcase3 from "@assets/ssstwitter.com_1765666119387_1765667035510.mp4";
+import videoShowcase4 from "@assets/ssstwitter.com_1765666321286_1765667035510.mp4";
+import videoShowcase5 from "@assets/ssstwitter.com_1765666471061_1765667035509.mp4";
+import videoShowcase6 from "@assets/ssstwitter.com_1765666704134_1765667035508.mp4";
+import videoShowcase7 from "@assets/ssstwitter.com_1765666952956_1765667035508.mp4";
+
+const videoShowcases = [
+  {
+    id: "showcase-1",
+    title: "Modern Web Animation",
+    category: "UI/UX Design",
+    video: videoShowcase1,
+  },
+  {
+    id: "showcase-2",
+    title: "Interactive Dashboard",
+    category: "SaaS Design",
+    video: videoShowcase2,
+  },
+  {
+    id: "showcase-3",
+    title: "E-commerce Flow",
+    category: "E-commerce",
+    video: videoShowcase3,
+  },
+  {
+    id: "showcase-4",
+    title: "Landing Page Animation",
+    category: "Marketing",
+    video: videoShowcase4,
+  },
+  {
+    id: "showcase-5",
+    title: "Mobile App Preview",
+    category: "App Design",
+    video: videoShowcase5,
+  },
+  {
+    id: "showcase-6",
+    title: "Product Showcase",
+    category: "Product Design",
+    video: videoShowcase6,
+  },
+  {
+    id: "showcase-7",
+    title: "Brand Animation",
+    category: "Branding",
+    video: videoShowcase7,
+  },
+];
 
 const portfolioProjects = [
+  {
+    id: "analytics-platform",
+    title: "Analytics Pro Platform",
+    category: "SaaS",
+    description: "A comprehensive analytics platform helping businesses track SEO performance and growth metrics.",
+    challenge: "The client needed a modern, data-driven platform to help agencies and consultants visualize SEO results.",
+    solution: "Built a stunning dark-themed SaaS landing page with animated data visualizations, pricing tiers, and trust indicators.",
+    results: [
+      { metric: "Conversions", value: "+280%", description: "Increase in sign-ups" },
+      { metric: "Bounce Rate", value: "-45%", description: "Improved engagement" },
+      { metric: "Page Speed", value: "98", description: "Lighthouse score" },
+    ],
+    testimonial: {
+      quote: "The new platform design has completely transformed our conversion rates. The dark theme and animations really stand out.",
+      author: "Michael Chen",
+      role: "CEO, Analytics Pro",
+    },
+    image: seoAnalyticsImage,
+    tags: ["SaaS", "Dark Theme", "Analytics", "Modern UI"],
+    liveUrl: "#",
+    featured: true,
+  },
+  {
+    id: "digiket-seo",
+    title: "Digiket SEO Agency",
+    category: "Digital Agency",
+    description: "A high-impact SEO agency website designed to attract enterprise clients and showcase AI-powered services.",
+    challenge: "The agency needed a professional website that conveyed their expertise in AI-enhanced SEO strategies.",
+    solution: "Created a clean, modern website with service showcases, pricing packages, and client testimonials with strong CTAs.",
+    results: [
+      { metric: "Leads", value: "+350%", description: "Monthly inquiries" },
+      { metric: "SEO Ranking", value: "Top 3", description: "For target keywords" },
+      { metric: "Client Trust", value: "95%", description: "Satisfaction rate" },
+    ],
+    testimonial: {
+      quote: "Our new website perfectly positions us as industry leaders. The design quality speaks volumes about our services.",
+      author: "Amanda Roberts",
+      role: "Founder, Digiket",
+    },
+    image: seoAgencyImage,
+    tags: ["SEO Agency", "AI Services", "Enterprise", "Lead Generation"],
+    liveUrl: "#",
+    featured: true,
+  },
   {
     id: "bloom-boutique",
     title: "Bloom Boutique",
@@ -140,7 +240,7 @@ const portfolioProjects = [
   },
 ];
 
-const categories = ["All", "E-commerce", "Business Website", "Restaurant", "Real Estate", "Professional Services"];
+const categories = ["All", "E-commerce", "Business Website", "Restaurant", "Real Estate", "Professional Services", "SaaS", "Digital Agency"];
 
 export default function Portfolio() {
   const featuredProjects = portfolioProjects.filter((p) => p.featured);
@@ -302,7 +402,49 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-16" data-testid="section-process-overview">
+      <section className="py-16" data-testid="section-video-showcase">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <Badge variant="secondary" className="mb-4">Design Showcases</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Our Design Process in Motion</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Watch our design concepts come to life. These video showcases demonstrate our 
+              attention to detail and commitment to creating stunning digital experiences.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {videoShowcases.map((showcase, index) => (
+              <Card key={showcase.id} className="overflow-visible hover-elevate" data-testid={`card-video-showcase-${index}`}>
+                <div className="aspect-[9/16] overflow-hidden rounded-t-md relative group">
+                  <video
+                    src={showcase.video}
+                    className="w-full h-full object-cover"
+                    muted
+                    loop
+                    playsInline
+                    onMouseEnter={(e) => e.currentTarget.play()}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.pause();
+                      e.currentTarget.currentTime = 0;
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity">
+                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                      <Play className="w-5 h-5 text-white ml-0.5" />
+                    </div>
+                  </div>
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="outline" className="mb-2 text-xs">{showcase.category}</Badge>
+                  <h3 className="font-semibold text-sm">{showcase.title}</h3>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-primary/5" data-testid="section-process-overview">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">How We Deliver Results</h2>
