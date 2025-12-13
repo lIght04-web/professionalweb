@@ -204,7 +204,7 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-8 w-8 rounded-full -left-12 top-1/2 -translate-y-[calc(100%+4px)]",
+        "absolute h-8 w-8 rounded-full -left-12 top-1/2 -translate-y-1/2",
         className
       )}
       disabled={!canScrollPrev}
@@ -230,7 +230,7 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-8 w-8 rounded-full -left-12 top-1/2 translate-y-1",
+        "absolute h-8 w-8 rounded-full -right-12 top-1/2 -translate-y-1/2",
         className
       )}
       disabled={!canScrollNext}
