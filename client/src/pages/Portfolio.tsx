@@ -8,56 +8,48 @@ import { ArrowRight, ExternalLink, TrendingUp, Users, Clock, Star, CheckCircle, 
 import seoAnalyticsImage from "@assets/GaRL6X7WMAAlF37website2_1765667094990.jpg";
 import seoAgencyImage from "@assets/G7GjU3gbgAAa6jtwebsite_1765667094991.jpg";
 
-import videoShowcase1 from "@assets/ssstwitter.com_1765665489155_1765667119194.mp4";
-import videoShowcase2 from "@assets/ssstwitter.com_1765665771942_1765667119193.mp4";
-import videoShowcase3 from "@assets/ssstwitter.com_1765666119387_1765667035510.mp4";
-import videoShowcase4 from "@assets/ssstwitter.com_1765666321286_1765667035510.mp4";
-import videoShowcase5 from "@assets/ssstwitter.com_1765666471061_1765667035509.mp4";
-import videoShowcase6 from "@assets/ssstwitter.com_1765666704134_1765667035508.mp4";
-import videoShowcase7 from "@assets/ssstwitter.com_1765666952956_1765667035508.mp4";
-
 const videoShowcases = [
   {
     id: "showcase-1",
     title: "Modern Web Animation",
     category: "UI/UX Design",
-    video: videoShowcase1,
+    video: "/videos/ssstwitter.com_1765665489155_1765667119194.mp4",
   },
   {
     id: "showcase-2",
     title: "Interactive Dashboard",
     category: "SaaS Design",
-    video: videoShowcase2,
+    video: "/videos/ssstwitter.com_1765665771942_1765667119193.mp4",
   },
   {
     id: "showcase-3",
     title: "E-commerce Flow",
     category: "E-commerce",
-    video: videoShowcase3,
+    video: "/videos/ssstwitter.com_1765666119387_1765667035510.mp4",
   },
   {
     id: "showcase-4",
     title: "Landing Page Animation",
     category: "Marketing",
-    video: videoShowcase4,
+    video: "/videos/ssstwitter.com_1765666321286_1765667035510.mp4",
   },
   {
     id: "showcase-5",
     title: "Mobile App Preview",
     category: "App Design",
-    video: videoShowcase5,
+    video: "/videos/ssstwitter.com_1765666471061_1765667035509.mp4",
   },
   {
     id: "showcase-6",
     title: "Product Showcase",
     category: "Product Design",
-    video: videoShowcase6,
+    video: "/videos/ssstwitter.com_1765666704134_1765667035508.mp4",
   },
   {
     id: "showcase-7",
     title: "Brand Animation",
     category: "Branding",
-    video: videoShowcase7,
+    video: "/videos/ssstwitter.com_1765666952956_1765667035508.mp4",
   },
 ];
 
@@ -415,20 +407,34 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {videoShowcases.map((showcase, index) => (
               <Card key={showcase.id} className="overflow-visible hover-elevate" data-testid={`card-video-showcase-${index}`}>
-                <div className="aspect-[9/16] overflow-hidden rounded-t-md relative group">
+                <div className="aspect-[9/16] overflow-hidden rounded-t-md relative group bg-muted">
                   <video
                     src={showcase.video}
                     className="w-full h-full object-cover"
                     muted
                     loop
                     playsInline
-                    onMouseEnter={(e) => e.currentTarget.play()}
+                    preload="metadata"
+                    onMouseEnter={(e) => {
+                      const video = e.currentTarget;
+                      video.play().catch(() => {});
+                    }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.pause();
-                      e.currentTarget.currentTime = 0;
+                      const video = e.currentTarget;
+                      video.pause();
+                      video.currentTime = 0;
+                    }}
+                    onTouchStart={(e) => {
+                      const video = e.currentTarget;
+                      video.play().catch(() => {});
+                    }}
+                    onTouchEnd={(e) => {
+                      const video = e.currentTarget;
+                      video.pause();
+                      video.currentTime = 0;
                     }}
                   />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity">
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity pointer-events-none">
                     <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
                       <Play className="w-5 h-5 text-white ml-0.5" />
                     </div>
