@@ -1,6 +1,7 @@
 import { Link } from "wouter";
-import { Zap, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { SiWhatsapp, SiFacebook } from "react-icons/si";
+import logoIcon from "@assets/generated_images/lightweb_smart_logo_icon.png";
 
 const footerLinks = {
   services: [
@@ -31,9 +32,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4" data-testid="footer-logo">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Zap className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src={logoIcon} alt="LightWeb Smart Logo" className="w-9 h-9 rounded-lg object-contain" />
               <span className="text-xl font-bold tracking-tight">
                 LightWeb<span className="text-primary">Smart</span>
               </span>
