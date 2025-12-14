@@ -85,7 +85,5 @@ The app runs with `npm run dev` which starts both the Express backend and Vite f
 - Added Downloadable Brochure page (November 2025)
 
 ## Notes
-- SendGrid email integration configured (December 2025) - contact form submissions are sent to mondaytosin13@gmail.com
+- Formspree integration configured (December 2025) - contact form submissions sent via https://formspree.io/f/xzznonky
 - Live chat (Tawk.to) component ready for integration when API keys are provided
-- SENDGRID_API_KEY secret is stored and used for email notifications
-- CONTACT_EMAIL environment variable set to receive contact form submissions
