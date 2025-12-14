@@ -42,19 +42,19 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <nav className="flex items-center justify-between h-16 md:h-20">
-          <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-            <img src={logoIcon} alt="LightWeb Smart Logo" className="w-9 h-9 rounded-lg object-contain" />
-            <span className="text-xl font-bold tracking-tight">
+          <Link href="/" className="flex items-center gap-3 shrink-0 mr-8" data-testid="link-logo">
+            <img src={logoIcon} alt="LightWeb Smart Logo" className="w-12 h-12 rounded-lg object-contain drop-shadow-md" />
+            <span className="text-2xl font-extrabold tracking-tight">
               LightWeb<span className="text-primary">Smart</span>
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <Button
                   variant="ghost"
-                  className={`text-sm font-medium ${
+                  className={`text-sm font-medium px-4 ${
                     location === link.href
                       ? "text-primary"
                       : "text-muted-foreground"
@@ -67,7 +67,7 @@ export function Navigation() {
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3 shrink-0 ml-4">
             <Link href="/contact">
               <Button data-testid="button-get-started">Get Started</Button>
             </Link>
