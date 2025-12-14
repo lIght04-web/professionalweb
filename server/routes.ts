@@ -89,7 +89,7 @@ export async function registerRoutes(
       }
       
       return res.status(201).json({ 
-        message: "Thank you for contacting us! We'll get back to you within 24 hours.",
+        message: "Thank you for contacting us! We'll respond as soon as possible.",
         id: contact.id 
       });
     } catch (error) {

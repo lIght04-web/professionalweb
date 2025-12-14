@@ -125,7 +125,7 @@ export default function Contact() {
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Ready to transform your online presence? Get in touch with us for a
-              free consultation and quote. We typically respond within 24 hours.
+              free consultation and quote. We respond as quickly as possible.
             </p>
           </div>
         </div>
@@ -146,8 +146,8 @@ export default function Contact() {
                         Thank You for Reaching Out!
                       </h3>
                       <p className="text-muted-foreground mb-6">
-                        We've received your message and will get back to you within
-                        24 hours. In the meantime, feel free to check out our
+                        We've received your message and will respond as soon as
+                        possible. In the meantime, feel free to check out our
                         services or FAQ.
                       </p>
                       <Button onClick={() => setIsSubmitted(false)} data-testid="button-send-another">
