@@ -44,7 +44,7 @@ export function Navigation() {
         <nav className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" className="flex items-center gap-3 shrink-0 mr-8" data-testid="link-logo">
             <img src={logoIcon} alt="LightWeb Smart Logo" className="w-14 h-14 rounded-lg object-contain drop-shadow-lg contrast-125 brightness-105" />
-            <span className="text-2xl font-black tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]">
+            <span className="text-2xl font-black tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.1)]">
               LightWeb<span className="text-primary">Smart</span>
             </span>
           </Link>
