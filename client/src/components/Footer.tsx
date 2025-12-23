@@ -53,7 +53,7 @@ export function Footer() {
                 <SiWhatsapp className="w-4 h-4" />
               </a>
               <a
-                href="https://web.facebook.com/profile.php?id=61584295708357"
+                href="https://web.facebook.com/profile.php?id=61585273305600"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover-elevate"
